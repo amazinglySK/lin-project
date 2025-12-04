@@ -889,10 +889,25 @@ class Scene8_NeuralNetworkLearning(Scene):
         formula.shift(DOWN * 2.5)
         formula_box = SurroundingRectangle(formula, color=BLUE, buff=0.2)
         
-        # Animations
-        self.play(Write(main_content), run_time=6)
-        self.wait(2)
+        # Animations - display each step individually
+        self.play(Write(main_title), run_time=2)
+        self.wait(1)
+        
+        # Step 1: Forward Pass
+        self.play(Write(step1), run_time=2)
+        self.wait(5)
+        
+        # Step 2: Compute Error
+        self.play(Write(step2), run_time=2)
+        self.wait(5)
+        
+        # Step 3: Backpropagation
+        self.play(Write(step3), run_time=2)
+        self.wait(3)
+        
+        # Formula
         self.play(Write(formula), Create(formula_box), run_time=2.5)
+        self.wait(3)
         
         # Fade out all elements
         all_elements = VGroup(title, main_content, formula, formula_box)
